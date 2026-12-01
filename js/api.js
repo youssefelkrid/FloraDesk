@@ -8,7 +8,7 @@ export async function getdata() {
 
         let data = await response.json();
 
-        console.log(data);
+        
         localStorage.setItem("data" ,JSON.stringify(data) )
 
         return data;
