@@ -4,8 +4,7 @@ import { filterCategorie, filterRecherche, sortname } from "./weather.js";
 sortname()
 filterCategorie();
 filterRecherche();
-let plants = JSON.parse(localStorage.getItem("data"));
-console.log(plants)
+let plants = JSON.parse(localStorage.getItem("data")) || await getdata();
 showpalnt(plants);
+console.log(plants)
 
-getdata();

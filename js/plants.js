@@ -31,8 +31,8 @@ export function showpalnt(plants) {
           </span>
 
           <div class="mt-4 flex items-center justify-between">
-            <p class="text-sm text-gray-500">${element.quantity}</p>
-            <p class="text-sm font-bold text-[#294c38]">${element.price}</p>
+            <p class="text-sm text-gray-500"> quantity : ${element.quantity}</p>
+            <p class="text-sm font-bold text-[#294c38]">  ${element.price} DH </p>
           </div>
 
           <div class="mt-4 flex gap-2">
