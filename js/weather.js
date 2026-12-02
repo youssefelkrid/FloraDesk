@@ -4,10 +4,31 @@ import { showpalnt } from "./plants.js";
 
 const Recherche = document.getElementById("Recherche");
 const Categorie = document.getElementById("category");
-const plants = JSON.parse(localStorage.getItem("data"));
 const sort = document.getElementById("sort");
-const btnEnregistrer = document.getElementById("btnEnregistrer");
 
+const form = document.getElementById("form")
+form.addEventListener("submit", function (e) {
+  e.preventDefault();
+
+  const plantes = JSON.parse(localStorage.getItem("data"));
+
+  const plant = {
+    id: Date.now(),
+    name: document.getElementById("name").value.trim(),
+    image: document.getElementById("image").value.trim(),
+    quantity: Number(document.getElementById("Quantité").value),
+    price: Number(document.getElementById("prix").value),
+    category: document.getElementById("category").value,
+  };
+
+  plantes.push(plant);
+  localStorage.setItem("data", JSON.stringify(plantes));
+
+  showpalnt(plantes);   
+
+  form.reset();
+  
+});
 export function sortname(){
     sort.addEventListener("change", function(e){
        const sortnom = e.target.value
