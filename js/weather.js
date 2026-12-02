@@ -1,3 +1,4 @@
+import { getdata } from "./api.js";
 import { showpalnt } from "./plants.js";
 
 
@@ -5,12 +6,13 @@ import { showpalnt } from "./plants.js";
 const Recherche = document.getElementById("Recherche");
 const Categorie = document.getElementById("category");
 const sort = document.getElementById("sort");
+const plante = JSON.parse(localStorage.getItem("data"));
 
 const form = document.getElementById("form")
 form.addEventListener("submit", function (e) {
   e.preventDefault();
 
-  const plantes = JSON.parse(localStorage.getItem("data"));
+  
 
   const plant = {
     id: Date.now(),
@@ -21,10 +23,10 @@ form.addEventListener("submit", function (e) {
     category: document.getElementById("category").value,
   };
 
-  plantes.push(plant);
+  plante.push(plant);
   localStorage.setItem("data", JSON.stringify(plantes));
 
-  showpalnt(plantes);   
+  showpalnt(plante);   
 
   form.reset();
   
@@ -32,27 +34,28 @@ form.addEventListener("submit", function (e) {
 export function sortname(){
     sort.addEventListener("change", function(e){
        const sortnom = e.target.value
+      
         if(sortnom === "Nom (A-Z)" ){
-            plants.sort((a,b) => {
+            plante.sort((a,b) => {
                  return a.name.localeCompare(b.name);
             })
-            console.log(plants)
+            console.log(plante)
         }else if(sortnom ==="Nom (Z-A)"){
-            plants.sort((a,b) => {
+            plante.sort((a,b) => {
                 return b.name.localeCompare(a.name)
             })
         }else if(sortnom === "Prix croissant"){
-            plants.sort((a,b) => {
+            plante.sort((a,b) => {
                 return Number(a.price) - Number(b.price) ;
                
             })
              
         }else if(sortnom === "Prix décroissant"){
-            plants.sort((a,b) => {
+            plante.sort((a,b) => {
                 return Number(b.price) -  Number(a.price);
             })
         }
-        showpalnt(plants);
+        showpalnt(plante);
     })
 }
 
@@ -65,9 +68,9 @@ export function filterCategorie() {
         let res;
 
         if (change === "all") {            
-            res = plants;
+            res = plante;
         } else {
-            res = plants.filter(catigories => {   
+            res = plante.filter(catigories => {   
                 if (catigories.category === change) {
                     return true;
                 } else {
@@ -84,10 +87,11 @@ export function filterCategorie() {
 export function filterRecherche() {
     Recherche.addEventListener("input", function (e) {
         const input = e.target.value
-        const reultat = plants.filter(recherche => {
+        const reultat = plante.filter(recherche => {
             return recherche.name.toUpperCase().includes(input.toUpperCase())
         })
 
         showpalnt(reultat);
     })
 }
+
