@@ -5,7 +5,6 @@ const plante = JSON.parse(localStorage.getItem("data"));
 export function References(){
     Références.textContent = plante.length ;
 }
-
 export function Quantite(){
       const total = plante.reduce((total, plant) => total + plant.quantity, 0);
   Quantité.textContent = total;

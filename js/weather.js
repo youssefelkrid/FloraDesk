@@ -1,4 +1,4 @@
-import { getdata } from "./api.js";
+
 import { showpalnt } from "./plants.js";
 
 
@@ -24,11 +24,12 @@ form.addEventListener("submit", function (e) {
   };
 
   plante.push(plant);
-  localStorage.setItem("data", JSON.stringify(plantes));
+  localStorage.setItem("data", JSON.stringify(plante));
 
   showpalnt(plante);   
 
   form.reset();
+  form.classList.add("hidden");
   
 });
 export function sortname(){
