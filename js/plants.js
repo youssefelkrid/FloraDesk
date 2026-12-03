@@ -36,8 +36,8 @@ export function showpalnt(plants) {
           </div>
 
           <div class="mt-4 flex gap-2">
-            <button class="flex-1 rounded-lg border border-[#8bb9a0] py-2 text-xs font-semibold text-[#356b50] transition hover:bg-[#eaf2e9]">Modifier</button>
-            <button   class="flex-1 rounded-lg border border-[#e9c9bd] py-2 text-xs font-semibold text-[#b54730] transition hover:bg-[#fff1ec]">Supprimer</button>
+            <button  class="flex-1 rounded-lg border border-[#8bb9a0] py-2 text-xs font-semibold text-[#356b50] transition hover:bg-[#eaf2e9]" data-action = "Modifier" >Modifier</button>
+            <button   class="flex-1 rounded-lg border border-[#e9c9bd] py-2 text-xs font-semibold text-[#b54730] transition hover:bg-[#fff1ec]" data-action = "Supprimer">Supprimer</button>
           </div>
         </div>
       </div>

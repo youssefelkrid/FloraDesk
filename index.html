@@ -15,7 +15,7 @@
 
 <body class="min-h-screen bg-[#f5f7f2] font-sans text-gray-800">
 
-    
+
     <header class="border-b border-[#e2e9df] bg-white px-5 py-3">
         <div class="mx-auto max-w-7xl">
             <img class="h-16 w-auto object-contain" src="img/FloraDesk Logo.png" alt="FloraDesk Logo">
@@ -24,12 +24,12 @@
 
     <main class="mx-auto max-w-7xl space-y-7 px-5 py-7">
 
-     
+
         <section class="rounded-2xl border border-[#e3e9df] bg-white p-5 shadow-sm">
 
             <div class="flex flex-wrap items-center gap-6">
 
-             
+
                 <div class="flex flex-col gap-2">
                     <label for="city" class="text-xs font-medium text-gray-500">
                         Ville
@@ -43,7 +43,7 @@
                     </select>
                 </div>
 
-               
+
                 <div>
                     <h2 id="temperature" class="text-2xl font-bold text-gray-800">
                         22 °C
@@ -54,7 +54,7 @@
                     </p>
                 </div>
 
-              
+
                 <div>
                     <h3 id="wind" class="text-lg font-bold text-gray-800">
                         14 km/h
@@ -65,7 +65,7 @@
                     </p>
                 </div>
 
-               
+
                 <div>
                     <h3 id="rain" class="text-lg font-bold text-gray-800">
                         0 mm
@@ -76,7 +76,7 @@
                     </p>
                 </div>
 
-             
+
                 <p id="advice" class="text-xs font-medium text-[#356b50]">
                     Temps sec : pensez à arroser tôt le matin.
                 </p>
@@ -85,11 +85,11 @@
         </section>
 
 
-      
+
         <section class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
 
-          
-            <div  class="rounded-2xl border border-[#e3e9df] bg-white p-5 shadow-sm">
+
+            <div class="rounded-2xl border border-[#e3e9df] bg-white p-5 shadow-sm">
                 <p class="text-sm text-gray-500">
                     Références
                 </p>
@@ -97,7 +97,7 @@
                 <span id="Références" class="mt-2 text-3xl font-bold text-[#294c38]">6</span>
             </div>
 
-           
+
             <div class="rounded-2xl border border-[#e3e9df] bg-white p-5 shadow-sm">
                 <p class="text-sm text-gray-500">
                     Quantité totale
@@ -106,24 +106,24 @@
                 <span id="Quantité" class="mt-2 text-3xl font-bold text-[#294c38]">53</span>
             </div>
 
-           
+
             <div class="rounded-2xl border border-[#e3e9df] bg-white p-5 shadow-sm">
                 <p class="text-sm text-gray-500">
                     Valeur du stock
                 </p>
 
-              <span id="stock" class="mt-2 text-3xl font-bold text-[#294c38]">1223 DH</span>
+                <span id="stock" class="mt-2 text-3xl font-bold text-[#294c38]">1223 DH</span>
             </div>
 
         </section>
 
 
-       
+
         <section class="rounded-2xl border border-[#e3e9df] bg-white p-5 shadow-sm">
 
             <div class="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-4">
 
-               
+
                 <div id="Recherche" class="flex flex-col gap-2">
                     <label for="search" class="text-xs font-semibold text-gray-600">
                         Rechercher
@@ -133,8 +133,8 @@
                         class="w-full rounded-lg border border-gray-200 bg-[#fafbf8] px-3 py-2.5 text-sm outline-none transition focus:border-[#356b50]">
                 </div>
 
-               
-                <div  class="flex flex-col gap-2">
+
+                <div class="flex flex-col gap-2">
                     <label for="category" class="text-xs font-semibold text-gray-600">
                         Catégorie
                     </label>
@@ -151,7 +151,7 @@
                     </select>
                 </div>
 
-               
+
                 <div class="flex flex-col gap-2">
                     <label for="sort" class="text-xs font-semibold text-gray-600">
                         Trier par
@@ -166,7 +166,7 @@
                     </select>
                 </div>
 
-                
+
                 <div id="Ajouterplant" class="flex items-end">
                     <button id="add-plant"
                         class="w-full rounded-lg bg-[#356b50] px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-[#294c38]">
@@ -178,7 +178,7 @@
         </section>
 
 
-        
+
         <section>
 
             <div class="mb-4">
@@ -191,7 +191,7 @@
                 </p>
             </div>
 
-           
+
             <div id="plant_card" class="flex w-full flex-wrap gap-6 ">
 
             </div>
@@ -200,7 +200,7 @@
     </main>
 
 
-   
+
     <footer class="mt-10 border-t border-[#e2e9df] bg-white px-5 py-6 text-center">
 
         <p class="text-sm font-semibold text-[#356b50]">
@@ -263,6 +263,55 @@
                 <button id="btnfermer" type="button" class="bg-gray-300 p-2 w-full rounded">ANNULLER</button>
             </div>
 
+        </form>
+    </div>
+    <div id="forms" class="hidden fixed inset-0 flex justify-center items-center bg-black/50">
+        <form id="form" class="bg-white p-6 w-96 rounded shadow">
+
+            <h1 id="formTitle" class="text-2xl font-bold text-center mb-4">Ajouter une plante</h1>
+
+
+            <input id="plantId" type="hidden">
+
+            <div class="mb-3">
+                <label for="plantQuantity" class="block">Quantité</label>
+                <input id="plantQuantity" type="number" min="0" placeholder="Quantité" class="border w-full p-2"
+                    required>
+            </div>
+
+            <div class="mb-3">
+                <label for="plantName" class="block">Nom</label>
+                <input id="plantName" type="text" placeholder="Nom" class="border w-full p-2" required>
+            </div>
+
+            <div class="flex flex-col gap-2 mb-3">
+                <label for="plantCategory" class="text-xs font-semibold text-gray-600">Catégorie</label>
+                <select id="plantCategory"
+                    class="w-full rounded-lg border border-gray-200 bg-[#fafbf8] px-3 py-2.5 text-sm outline-none focus:border-[#356b50]">
+                    <option value="Aromatique">Aromatique</option>
+                    <option value="Plante d'intérieur">Plante d'intérieur</option>
+                    <option value="Arbre fruitier">Arbre fruitier</option>
+                    <option value="Plein soleil">Plein soleil</option>
+                    <option value="Plante ornementale">Plante ornementale</option>
+                    <option value="Succulente">Succulente</option>
+                </select>
+            </div>
+
+            <div class="mb-3">
+                <label for="plantImage" class="block">URL de l'image</label>
+                <input id="plantImage" type="text" placeholder="URL de l'image" class="border w-full p-2" required>
+            </div>
+
+            <div class="mb-3">
+                <label for="plantPrice" class="block">Prix</label>
+                <input id="plantPrice" type="number" min="0" placeholder="Prix" class="border w-full p-2" required>
+            </div>
+
+            <div class="flex gap-2">
+                <button id="btnEnregistrer" type="submit"
+                    class="bg-emerald-500 text-white p-2 w-full rounded">Enregistrer</button>
+                <button id="fermer" type="button" class="bg-gray-300 p-2 w-full rounded">ANNULER</button>
+            </div>
         </form>
     </div>
 
