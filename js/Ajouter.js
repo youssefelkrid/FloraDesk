@@ -1,5 +1,6 @@
-import { getdata } from "./api.js";
+
 import { showpalnt } from "./plants.js";
+import { valideregex } from "./validation.js";
 
 
 
@@ -8,29 +9,30 @@ const Categorie = document.getElementById("category");
 const sort = document.getElementById("sort");
 const plante = JSON.parse(localStorage.getItem("data"));
 
-const form = document.getElementById("form")
+const form = document.getElementById("forms");
+
 form.addEventListener("submit", function (e) {
   e.preventDefault();
-
-  
-
+   if(!valideregex()) return ;
   const plant = {
     id: Date.now(),
     name: document.getElementById("name").value.trim(),
     image: document.getElementById("image").value.trim(),
-    quantity: Number(document.getElementById("Quantité").value),
+    quantity: Number(document.getElementById("Quantite").value),
     price: Number(document.getElementById("prix").value),
     category: document.getElementById("category").value,
   };
 
   plante.push(plant);
-  localStorage.setItem("data", JSON.stringify(plantes));
+  localStorage.setItem("data", JSON.stringify(plante));
 
   showpalnt(plante);   
 
   form.reset();
+  form.classList.add("hidden");
   
 });
+
 export function sortname(){
     sort.addEventListener("change", function(e){
        const sortnom = e.target.value
