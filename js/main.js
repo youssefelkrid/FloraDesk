@@ -32,3 +32,4 @@ document.getElementById("plant_card").addEventListener("click", (e) => {
    if (btn.dataset.action === "Modifier")
      ouvrirModifier(id);
 });
+

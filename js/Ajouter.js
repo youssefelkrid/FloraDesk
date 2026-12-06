@@ -73,7 +73,7 @@ export function filterCategorie() {
             res = plante;
         } else {
             res = plante.filter(catigories => {   
-                if (catigories.category === change) {
+                if (catigories.category === change ) {
                     return true;
                 } else {
                     return false;
@@ -90,7 +90,7 @@ export function filterRecherche() {
     Recherche.addEventListener("input", function (e) {
         const input = e.target.value
         const reultat = plante.filter(recherche => {
-            return recherche.name.toUpperCase().includes(input.toUpperCase())
+            return recherche.name.toUpperCase().includes(input.toUpperCase()) || recherche.scientificName.toUpperCase().includes(input.toUpperCase())
         })
 
         showpalnt(reultat);
