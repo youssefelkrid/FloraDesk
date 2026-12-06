@@ -1,4 +1,5 @@
 import { showpalnt } from "./plants.js";
+import { updateStats } from "./statictic.js";
 
  export function Supprimer(id) {
   if (!confirm("tu es sûr de vouloir supprimer cette carte ?")) return;
@@ -9,6 +10,7 @@ import { showpalnt } from "./plants.js";
 
   localStorage.setItem("data", JSON.stringify(nouvelles));
   showpalnt(nouvelles);
+  updateStats();
 }
 const popup = document.getElementById("popups");
 const fermer = document.getElementById("fermer");
@@ -40,12 +42,13 @@ document.getElementById("form").addEventListener("submit", (e) => {
   plante.price = Number(document.getElementById("plantPrice").value);
 
   localStorage.setItem("data", JSON.stringify(plantes));
+  
 
   closePopup();
   showpalnt(plantes);  
 });
 export function ouvrirModifier(id) {
-  const plantes = JSON.parse(localStorage.getItem("data")) || [];
+  const plantes = JSON.parse(localStorage.getItem("data"));
   const plante = plantes.find(p => Number(p.id) === Number(id));
   if (!plante) return;
 
