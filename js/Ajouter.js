@@ -1,5 +1,8 @@
 
 import { showpalnt } from "./plants.js";
+import { updateStats } from "./statictic.js";
+
+
 import { valideregex } from "./validation.js";
 
 
@@ -7,54 +10,60 @@ import { valideregex } from "./validation.js";
 const Recherche = document.getElementById("Recherche");
 const Categorie = document.getElementById("category");
 const sort = document.getElementById("sort");
-const plante = JSON.parse(localStorage.getItem("data"));
+
 
 const form = document.getElementById("forms");
+export function Ajouter() {
 
-form.addEventListener("submit", function (e) {
-  e.preventDefault();
-   if(!valideregex()) return ;
-  const plant = {
-    id: Date.now(),
-    name: document.getElementById("name").value.trim(),
-    image: document.getElementById("image").value.trim(),
-    quantity: Number(document.getElementById("Quantite").value),
-    price: Number(document.getElementById("prix").value),
-    category: document.getElementById("category").value,
-  };
+    const plante = JSON.parse(localStorage.getItem("data"));
 
-  plante.push(plant);
-  localStorage.setItem("data", JSON.stringify(plante));
+    form.addEventListener("submit", function (e) {
 
-  showpalnt(plante);   
+        e.preventDefault();
+        if (!valideregex()) return;
+        const plant = {
+            id: Date.now(),
+            name: document.getElementById("name").value.trim(),
+            image: document.getElementById("image").value.trim(),
+            quantity: Number(document.getElementById("Quantite").value),
+            price: Number(document.getElementById("prix").value),
+            category: document.getElementById("category").value,
+        };
 
-  form.reset();
-  form.classList.add("hidden");
-  
-});
+        plante.push(plant);
+        localStorage.setItem("data", JSON.stringify(plante));
 
-export function sortname(){
-    sort.addEventListener("change", function(e){
-       const sortnom = e.target.value
-      
-        if(sortnom === "Nom (A-Z)" ){
-            plante.sort((a,b) => {
-                 return a.name.localeCompare(b.name);
+        showpalnt(plante);
+        updateStats();
+
+        form.reset();
+        form.classList.add("hidden");
+
+    });
+}
+
+export function sortname() {
+    sort.addEventListener("change", function (e) {
+        const sortnom = e.target.value
+
+        if (sortnom === "Nom (A-Z)") {
+            plante.sort((a, b) => {
+                return a.name.localeCompare(b.name);
             })
             console.log(plante)
-        }else if(sortnom ==="Nom (Z-A)"){
-            plante.sort((a,b) => {
+        } else if (sortnom === "Nom (Z-A)") {
+            plante.sort((a, b) => {
                 return b.name.localeCompare(a.name)
             })
-        }else if(sortnom === "Prix croissant"){
-            plante.sort((a,b) => {
-                return Number(a.price) - Number(b.price) ;
-               
+        } else if (sortnom === "Prix croissant") {
+            plante.sort((a, b) => {
+                return Number(a.price) - Number(b.price);
+
             })
-             
-        }else if(sortnom === "Prix décroissant"){
-            plante.sort((a,b) => {
-                return Number(b.price) -  Number(a.price);
+
+        } else if (sortnom === "Prix décroissant") {
+            plante.sort((a, b) => {
+                return Number(b.price) - Number(a.price);
             })
         }
         showpalnt(plante);
@@ -69,20 +78,20 @@ export function filterCategorie() {
 
         let res;
 
-        if (change === "all") {            
+        if (change === "all") {
             res = plante;
         } else {
-            res = plante.filter(catigories => {   
-                if (catigories.category === change ) {
+            res = plante.filter(catigories => {
+                if (catigories.category === change) {
                     return true;
                 } else {
                     return false;
                 }
             });
-            console.log(res)                                   
+            console.log(res)
         }
 
-        showpalnt(res);                           
+        showpalnt(res);
     });
 }
 
