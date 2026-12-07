@@ -5,7 +5,7 @@ import { updateStats } from "./statictic.js";
 
 import { valideregex } from "./validation.js";
 
-
+ const plante = JSON.parse(localStorage.getItem("data"));
 
 const Recherche = document.getElementById("Recherche");
 const Categorie = document.getElementById("category");

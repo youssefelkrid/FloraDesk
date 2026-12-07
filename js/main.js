@@ -10,11 +10,13 @@ filterRecherche();
 sortname();
 let plantes = JSON.parse(localStorage.getItem("data")) || await getdata();
 console.log(plantes)
-showpalnt(plantes);
+ showpalnt(plantes);
+
 
 obtenirMeteo();
 Ajouter();
 updateStats();
+
 
 
 document.getElementById("plant_card").addEventListener("click", (e) => {
@@ -32,23 +34,4 @@ document.getElementById("plant_card").addEventListener("click", (e) => {
    if (btn.dataset.action === "Modifier")
      ouvrirModifier(id);
 });
-// function countCategory() {
 
-//     let categories = {};
-
-//     plantes.forEach(plant => {
-
-//         let name = plant.category;
-
-//         if (categories[name]) {
-//             categories[name]++;
-//         } else {
-//             categories[name] = 1;
-//         }
-
-//     });
-       
-//     console.log(categories);
-// }
-
-// countCategory();
