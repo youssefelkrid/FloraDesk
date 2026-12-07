@@ -1,3 +1,5 @@
+
+
 const pupap = document.getElementById("popup");
 const Ajouterplant = document.getElementById("Ajouterplant");
 const btnfermer = document.getElementById("btnfermer")
@@ -31,6 +33,7 @@ export function showpalnt(plants) {
           <span class="mt-2 inline-block rounded-full bg-[#eaf2e9] px-3 py-1 text-[11px] font-medium text-[#356b50]">
             ${element.category}
           </span>
+          
 
           <div class="mt-4 flex items-center justify-between">
             <p class="text-sm text-gray-500"> quantity : ${element.quantity}</p>
@@ -46,6 +49,7 @@ export function showpalnt(plants) {
           <div class="mt-4 flex gap-2">
             <button  class="flex-1 rounded-lg border border-[#8bb9a0] py-2 text-xs font-semibold text-[#356b50] transition hover:bg-[#eaf2e9]" data-action = "Modifier" >Modifier</button>
              <button   class="flex-1 rounded-lg border border-[#e9c9bd] py-2 text-xs font-semibold text-[#b54730] transition hover:bg-[#fff1ec]" data-action = "Supprimer">Supprimer</button>
+            
         
           </div>
         </div>
@@ -55,8 +59,7 @@ export function showpalnt(plants) {
 }
 
 
-
-
+    
 
 
 
