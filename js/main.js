@@ -4,12 +4,11 @@ import { showpalnt} from "./plants.js";
 import { Ajouter, filterCategorie, filterRecherche, sortname } from "./Ajouter.js";
 import {obtenirMeteo} from "./Meteo.js"
 import {updateStats} from "./statictic.js"
-
 filterCategorie();
 filterRecherche();
+
 sortname();
 let plantes = JSON.parse(localStorage.getItem("data")) || await getdata();
-console.log(plantes)
  showpalnt(plantes);
 
 
@@ -34,4 +33,3 @@ document.getElementById("plant_card").addEventListener("click", (e) => {
    if (btn.dataset.action === "Modifier")
      ouvrirModifier(id);
 });
-
