@@ -30,8 +30,8 @@ document.getElementById("form").addEventListener("submit", (e) => {
   e.preventDefault();
 
   const plantes = JSON.parse(localStorage.getItem("data"));
-  const id = document.getElementById("plantId").value;
-
+  const id = document.getElementById("plantId").value; 
+  
   const plante = plantes.find(p => Number(p.id) === Number(id));
   if (!plante) return;
 
@@ -62,3 +62,5 @@ export function ouvrirModifier(id) {
 
   openPopup();
 }
+
+

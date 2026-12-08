@@ -34,14 +34,13 @@ const boutonRecherche = document.getElementById("bouton-recherche");
 boutonRecherche.addEventListener("click", obtenirMeteo);
 
 export async function obtenirMeteo() {
+    
     const ville = champVille.value.trim(); //input
 
-
     // API de géocodage (Ville → Latitude & Longitude)
-    const urlGeocodage = `https://geocoding-api.open-meteo.com/v1/search?name=${ville}`;
+    const urlGeocodage = `https://geocoding-api.open-meteo.com/v1/search?name=${ ville !== "" ? ville : "safi" }`;
     const reponseGeo = await fetch(urlGeocodage);
     const donneesGeo = await reponseGeo.json();
-    console.log(donneesGeo);
 
     const latitude = donneesGeo.results[0].latitude;
     const longitude = donneesGeo.results[0].longitude;
@@ -51,7 +50,7 @@ export async function obtenirMeteo() {
     const urlMeteo = `https://api.open-meteo.com/v1/forecast?latitude=${latitude}&longitude=${longitude}&current_weather=true`;
     const reponseMeteo = await fetch(urlMeteo);
     const donneesMeteo = await reponseMeteo.json();
-    console.log(donneesMeteo);
+  
 
     const temperature = donneesMeteo.current_weather.temperature;
     const vitesseVent = donneesMeteo.current_weather.windspeed;
