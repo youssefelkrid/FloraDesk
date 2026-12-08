@@ -13,5 +13,7 @@ const plante = JSON.parse(localStorage.getItem("data"));
 
 const total = plante.reduce((total, plant) => total + plant.price, 0);
 stocks.textContent = `${total} DH`;
+
+
 }
 

@@ -5,7 +5,8 @@ import { updateStats } from "./statictic.js";
 
 import { valideregex } from "./validation.js";
 
- const plante = JSON.parse(localStorage.getItem("data"));
+const plante = JSON.parse(localStorage.getItem("data"));
+
 
 const Recherche = document.getElementById("Recherche");
 const Categorie = document.getElementById("category");
@@ -35,21 +36,22 @@ export function Ajouter() {
 
         showpalnt(plante);
         updateStats();
-
+        
         form.reset();
         form.classList.add("hidden");
 
     });
 }
-
+   
 export function sortname() {
     sort.addEventListener("change", function (e) {
         const sortnom = e.target.value
-
+             
         if (sortnom === "Nom (A-Z)") {
             plante.sort((a, b) => {
                 return a.name.localeCompare(b.name);
             })
+
             console.log(plante)
         } else if (sortnom === "Nom (Z-A)") {
             plante.sort((a, b) => {
@@ -60,7 +62,7 @@ export function sortname() {
                 return Number(a.price) - Number(b.price);
 
             })
-
+                
         } else if (sortnom === "Prix décroissant") {
             plante.sort((a, b) => {
                 return Number(b.price) - Number(a.price);
@@ -70,6 +72,7 @@ export function sortname() {
     })
 }
 
+let results = plante ;
 
 export function filterCategorie() {
     Categorie.addEventListener("change", function (e) {
@@ -80,6 +83,7 @@ export function filterCategorie() {
 
         if (change === "all") {
             res = plante;
+            results = plante;
         } else {
             res = plante.filter(catigories => {
                 if (catigories.category === change) {
@@ -88,6 +92,7 @@ export function filterCategorie() {
                     return false;
                 }
             });
+            results = res;
             console.log(res)
         }
 
@@ -97,12 +102,20 @@ export function filterCategorie() {
 
 export function filterRecherche() {
     Recherche.addEventListener("input", function (e) {
-        const input = e.target.value
-        const reultat = plante.filter(recherche => {
-            return recherche.name.toUpperCase().includes(input.toUpperCase()) || recherche.scientificName.toUpperCase().includes(input.toUpperCase())
-        })
+        const inputs = e.target.value;
 
+        const reultat = results.filter(recherche => {
+          
+
+                return (recherche.name.toUpperCase().includes(inputs.toUpperCase()))
+
+        })
+    
+
+
+        console.log(reultat);
         showpalnt(reultat);
     })
+
 }
 
