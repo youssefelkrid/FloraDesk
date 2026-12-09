@@ -14,6 +14,7 @@ const sort = document.getElementById("sort");
 
 
 const form = document.getElementById("forms");
+
 export function Ajouter() {
 
     const plante = JSON.parse(localStorage.getItem("data"));
@@ -31,7 +32,7 @@ export function Ajouter() {
             category: document.getElementById("category").value,
         };
 
-        plante.push(plant);
+        plante.unshift(plant);
         localStorage.setItem("data", JSON.stringify(plante));
 
         showpalnt(plante);
@@ -51,7 +52,7 @@ export function sortname() {
             plante.sort((a, b) => {
                 return a.name.localeCompare(b.name);
             })
-
+                
             console.log(plante)
         } else if (sortnom === "Nom (Z-A)") {
             plante.sort((a, b) => {

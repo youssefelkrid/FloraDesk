@@ -6,11 +6,12 @@ import { updateStats } from "./statictic.js";
 
   const plantes = JSON.parse(localStorage.getItem("data"));
 
-  const nouvelles = plantes.filter(p => Number(p.id) !== Number(id));
-
-  localStorage.setItem("data", JSON.stringify(nouvelles));
-  showpalnt(nouvelles);
-  updateStats();
+  const index = plantes.findIndex(item => Number(item.id) === Number(id))
+  console.log(index)
+  plantes.splice(index,1)
+    localStorage.setItem("data", JSON.stringify(plantes));
+   showpalnt(plantes);
+   updateStats();
 }
 const popup = document.getElementById("popups");
 const fermer = document.getElementById("fermer");
