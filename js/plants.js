@@ -12,7 +12,6 @@ btnfermer.addEventListener("click", () => {
   pupap.classList.remove("fixed")
 
 })
-
 export function showpalnt(plants) {
   const container = document.getElementById("plant_card");
   container.innerHTML = "";
@@ -20,7 +19,7 @@ export function showpalnt(plants) {
   plants.forEach(element => {
     container.innerHTML += `
       <div data-id="${element.id}"
-           class="plant-card w-[245px] overflow-hidden rounded-2xl border border-[#e3e9df] bg-white shadow-sm">
+           class="plant-card w-[245px] overflow-hidden rounded-2xl border border-[#e3e9df]  shadow-sm ">
 
         <div class="h-40 w-full bg-[#e0eadf]">
           <img src="${element.image}" alt="${element.name}" class="h-full w-full object-cover">
@@ -44,6 +43,7 @@ export function showpalnt(plants) {
     </span>`
         : ""
       }
+      
 
           <div class="mt-4 flex gap-2">
             <button  class="flex-1 rounded-lg border border-[#8bb9a0] py-2 text-xs font-semibold text-[#356b50] transition hover:bg-[#eaf2e9]" data-action = "Modifier" >Modifier</button>
@@ -60,5 +60,3 @@ export function showpalnt(plants) {
 
 
 
- 
- 
